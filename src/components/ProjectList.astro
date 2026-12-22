@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../utils';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+const { projects } = Astro.props;
+---
+
+<ul class="plain">
+  {projects.map(({ id, data }) => (
+    <li class="entry row">
+      <span class="side">{data.year}</span>
+      <div class="body">
+        <h3><a href={url(`/projects/${id}/`)}>{data.title}</a></h3>
+        <p>{data.description}</p>
+        {data.tech.length > 0 && <p>Dùng {data.tech.join(', ')}</p>}
+      </div>
+    </li>
+  ))}
+</ul>
+{projects.length === 0 && (
+  <div class="row"><p class="body">Chưa có dự án nào. Thêm một file .md vào src/content/projects để bắt đầu.</p></div>
+)}

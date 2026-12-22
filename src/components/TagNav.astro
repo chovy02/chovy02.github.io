@@ -1,0 +1,21 @@
+---
+import { getNotes, slugify, url } from '../utils';
+
+interface Props {
+  current?: string;
+}
+const { current } = Astro.props;
+const tags = [...new Map((await getNotes()).flatMap((n) => n.data.tags).map((t) => [slugify(t), t]))]
+  .sort((a, b) => a[1].localeCompare(b[1], 'vi'));
+---
+
+{tags.length > 0 && (
+  <nav class="row" aria-label="Lọc theo chủ đề">
+    <div class="body tags">
+      <a href={url('/notes/')} aria-current={current ? undefined : 'page'}>Tất cả</a>
+      {tags.map(([slug, label]) => (
+        <a href={url(`/tags/${slug}/`)} aria-current={slug === current ? 'page' : undefined}>{label}</a>
+      ))}
+    </div>
+  </nav>
+)}

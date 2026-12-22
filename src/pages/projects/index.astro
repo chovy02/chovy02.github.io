@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import { getProjects } from '../../utils';
+---
+
+<Base title="Dự án">
+  <PageTitle title="Dự án" description="Những thứ mình đã làm và học được gì từ chúng." />
+  <ProjectList projects={await getProjects()} />
+</Base>
