@@ -5,7 +5,7 @@ date: 2026-12-22
 tags: [Markdown, Hướng dẫn]
 ---
 
-Mỗi bài là một file `.md` trong thư mục `src/content/notes`. Tên file trở thành đường dẫn: `hoc-python.md` sẽ nằm ở `/notes/hoc-python/`.
+Mỗi bài là một file `.md` trong thư mục `src/content/notes`. Tên file trở thành đường dẫn: `hoc-python.md` sẽ nằm ở `/blog/hoc-python/`.
 
 ## Phần đầu file
 

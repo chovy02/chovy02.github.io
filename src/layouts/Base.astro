@@ -1,28 +1,13 @@
 ---
-import '@fontsource/be-vietnam-pro/400.css';
-import '@fontsource/be-vietnam-pro/400-italic.css';
-import '@fontsource/be-vietnam-pro/600.css';
-import '@fontsource/be-vietnam-pro/700.css';
-import '@fontsource-variable/playwrite-vn/index.css';
 import 'katex/dist/katex.min.css';
-import '../styles/global.css';
 import { site } from '../site';
 import { url } from '../utils';
 
 interface Props {
-  title?: string;
+  title: string;
   description?: string;
 }
 const { title, description = site.description } = Astro.props;
-const pageTitle = title ? `${title} | ${site.name}` : site.name;
-const nav = [
-  { label: 'Trang chủ', href: url('/') },
-  { label: 'Ghi chép', href: url('/notes/') },
-  { label: 'Dự án', href: url('/projects/') },
-  { label: 'Giới thiệu', href: url('/about/') },
-];
-const path = Astro.url.pathname.replace(/\/?$/, '/');
-const isCurrent = (href: string) => (href === url('/') ? path === href : path.startsWith(href));
 ---
 
 <!doctype html>
@@ -30,52 +15,37 @@ const isCurrent = (href: string) => (href === url('/') ? path === href : path.st
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{pageTitle}</title>
+    <title>{title} | {site.name}</title>
     <meta name="description" content={description} />
-    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <link rel="alternate" type="application/rss+xml" title={site.name} href={url('/rss.xml')} />
-    <script is:inline>
-      try {
-        const saved = localStorage.getItem('theme');
-        if (saved) document.documentElement.style.colorScheme = saved;
-      } catch {}
-    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;1,400&display=swap"
+    />
+    <link rel="stylesheet" href={url('/style.css')} />
+    <script is:inline src={url('/theme.js')}></script>
   </head>
   <body>
     <a class="skip" href="#content">Tới nội dung</a>
-    <div class="sheet">
-      <header class="site-header row">
-        <nav class="body" aria-label="Chính">
-          {nav.map(({ label, href }) => (
-            <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</a>
-          ))}
-          <button class="theme" type="button">Đổi sáng tối</button>
-        </nav>
-      </header>
-      <main id="content"><slot /></main>
-      <footer class="site-footer row">
-        <div class="body">
-          <span>{site.name}, {new Date().getFullYear()}</span>
-          <a href={url('/rss.xml')}>RSS</a>
-        </div>
-      </footer>
-    </div>
-    <script>
-      document.querySelector('.theme')?.addEventListener('click', () => {
-        const root = document.documentElement;
-        const current =
-          root.style.colorScheme ||
-          (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        const next = current === 'dark' ? 'light' : 'dark';
-        root.style.colorScheme = next;
-        try {
-          localStorage.setItem('theme', next);
-        } catch {}
-      });
-    </script>
+    <header class="site-header">
+      <nav aria-label="Chính">
+        <a href={url('/#gioi-thieu')}>Giới thiệu</a>
+        <a href={url('/#du-an')}>Dự án</a>
+        <a href={url('/#kinh-nghiem')}>Kinh nghiệm</a>
+        <a href={url('/blog/')} aria-current="true">Blog</a>
+      </nav>
+      <button class="theme" type="button">Đổi sáng tối</button>
+    </header>
+    <main id="content"><slot /></main>
+    <footer class="site-footer">
+      <span>{site.name}</span>
+      <a href={url('/rss.xml')}>RSS</a>
+    </footer>
   </body>
 </html>

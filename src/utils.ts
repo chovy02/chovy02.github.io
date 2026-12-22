@@ -29,6 +29,3 @@ export const getNotes = async () =>
   (await getCollection('notes', ({ data }) => import.meta.env.DEV || !data.draft)).sort(
     (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
   );
-
-export const getProjects = async () =>
-  (await getCollection('projects')).sort((a, b) => b.data.year - a.data.year);

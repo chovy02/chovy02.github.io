@@ -1,0 +1,28 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import { formatDate, getNotes, slugify, url } from '../../utils';
+
+export async function getStaticPaths() {
+  return (await getNotes()).map((note) => ({ params: { id: note.id }, props: { note } }));
+}
+const { note } = Astro.props;
+const { title, description, date, tags } = note.data;
+const { Content } = await render(note);
+---
+
+<Base title={title} description={description}>
+  <article>
+    <PageTitle title={title} description={description}>
+      <p class="when"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time></p>
+    </PageTitle>
+    <div class="prose"><Content /></div>
+    {tags.length > 0 && (
+      <p class="tags">
+        <span>Chủ đề:</span>
+        {tags.map((t) => <a href={url(`/blog/tags/${slugify(t)}/`)}>{t}</a>)}
+      </p>
+    )}
+  </article>
+</Base>

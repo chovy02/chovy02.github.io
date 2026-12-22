@@ -10,12 +10,10 @@ const tags = [...new Map((await getNotes()).flatMap((n) => n.data.tags).map((t) 
 ---
 
 {tags.length > 0 && (
-  <nav class="row" aria-label="Lọc theo chủ đề">
-    <div class="body tags">
-      <a href={url('/notes/')} aria-current={current ? undefined : 'page'}>Tất cả</a>
-      {tags.map(([slug, label]) => (
-        <a href={url(`/tags/${slug}/`)} aria-current={slug === current ? 'page' : undefined}>{label}</a>
-      ))}
-    </div>
+  <nav class="tags" aria-label="Lọc theo chủ đề">
+    <a href={url('/blog/')} aria-current={current ? undefined : 'page'}>Tất cả</a>
+    {tags.map(([slug, label]) => (
+      <a href={url(`/blog/tags/${slug}/`)} aria-current={slug === current ? 'page' : undefined}>{label}</a>
+    ))}
   </nav>
 )}

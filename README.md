@@ -1,16 +1,15 @@
-# Blog cá nhân
+# Trang cá nhân
 
-Viết bằng [Astro](https://astro.build), nội dung là Markdown, đăng trên GitHub Pages.
+Trang chính là HTML thuần. Tab Blog viết bằng Markdown, dùng [Astro](https://astro.build) để đổi thành HTML. Đăng trên GitHub Pages.
 
 ## Sửa ở đâu
 
 | Muốn sửa | File |
 | --- | --- |
-| Tên, giới thiệu ngắn, email, GitHub | `src/site.ts` |
-| Bài ghi chép | `src/content/notes/*.md` |
-| Dự án | `src/content/projects/*.md` |
-| Trang giới thiệu | `src/pages/about.md` |
-| Màu sắc, kiểu chữ | `src/styles/global.css` |
+| Trang chính: giới thiệu, dự án, kinh nghiệm | `public/index.html` |
+| Màu sắc, kiểu chữ (cả trang chính và blog) | `public/style.css` |
+| Bài blog | `src/content/notes/*.md` |
+| Tên hiện trên blog | `src/site.ts` |
 
 ## Chạy trên máy
 
