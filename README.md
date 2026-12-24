@@ -4,12 +4,14 @@ Trang chính là HTML thuần. Tab Blog viết bằng Markdown, dùng [Astro](ht
 
 ## Sửa ở đâu
 
-| Muốn sửa | File |
-| --- | --- |
-| Trang chính: giới thiệu, dự án, kinh nghiệm | `public/index.html` |
-| Màu sắc, kiểu chữ (cả trang chính và blog) | `public/style.css` |
-| Bài blog | `src/content/notes/*.md` |
-| Tên hiện trên blog | `src/site.ts` |
+| Muốn sửa                                        | File                       |
+| ------------------------------------------------- | -------------------------- |
+| Trang chính: giới thiệu, dự án, kinh nghiệm | `public/index.html`      |
+| Màu sắc, kiểu chữ (cả trang chính và blog) | `public/style.css`       |
+| Ảnh đại diện                                  | `public/avatar.jpg`      |
+| Icon nút sáng tối                              | `public/icons/moon.svg`, `sun.svg` |
+| Bài blog                                         | `src/content/notes/*.md` |
+| Tên hiện trên blog                             | `src/site.ts`            |
 
 ## Chạy trên máy
 

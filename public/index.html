@@ -3,100 +3,109 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Tên của bạn</title>
-    <meta name="description" content="Trang cá nhân của Tên của bạn: dự án, kinh nghiệm và blog." />
+    <title>Luong Gia Bao</title>
+    <meta name="description" content="A place to share my experiences, knowledge, projects and for myself." />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;1,400&family=Playwrite+VN&display=swap" />
     <link rel="stylesheet" href="style.css" />
     <script src="theme.js"></script>
+    <script src="motion.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#content">Tới nội dung</a>
 
     <header class="site-header">
       <nav aria-label="Chính">
-        <a href="#gioi-thieu">Giới thiệu</a>
-        <a href="#du-an">Dự án</a>
-        <a href="#kinh-nghiem">Kinh nghiệm</a>
+        <a href="#intro">Giới thiệu</a>
+        <a href="#project">Dự án</a>
+        <a href="#experience">Kinh nghiệm</a>
         <a href="blog/">Blog</a>
       </nav>
-      <button class="theme" type="button">Đổi sáng tối</button>
+      <button class="theme" type="button" aria-label="Đổi giao diện sáng tối"></button>
     </header>
 
     <main id="content">
       <!-- GIỚI THIỆU -->
-      <section class="intro" id="gioi-thieu">
-        <h1 class="name">Tên của bạn</h1>
-        <p class="lead">Một câu nói bạn là ai và đang làm gì.</p>
-        <p>
-          Viết thêm vài câu: bạn quan tâm điều gì, đang học hay xây dựng thứ gì, và
-          muốn làm gì tiếp theo.
-        </p>
-        <p class="links">
-          <a href="https://github.com/chovy02">GitHub</a>
-          <!-- Bỏ dấu chú thích rồi điền thông tin để hiện thêm:
-          <a href="mailto:ban@example.com">Email</a>
-          <a href="https://www.linkedin.com/in/...">LinkedIn</a>
-          <a href="cv.pdf">CV</a>
-          -->
-        </p>
+      <section class="intro" id="intro">
+        <div>
+          <h1 class="name">Luong Gia Bao</h1>
+          <p class="lead">VNU-HCM, University of Science</p>
+          <p>
+            Viết thêm vài câu: bạn quan tâm điều gì, đang học hay xây dựng thứ gì, và
+            muốn làm gì tiếp theo.
+          </p>
+          <p class="links">
+            <a href="https://github.com/chovy02">GitHub</a>
+            <!-- Bỏ dấu chú thích rồi điền thông tin để hiện thêm:
+            <a href="mailto:ban@example.com">Email</a>
+            <a href="https://www.linkedin.com/in/...">LinkedIn</a>
+            <a href="cv.pdf">CV</a>
+            -->
+          </p>
+        </div>
+
+        <!-- Đổi ảnh: chép ảnh của bạn đè lên file public/avatar.jpg -->
+        <div class="avatar">
+          <img src="avatar.jpg" alt="Ảnh của Luong Gia Bao" width="800" height="800" />
+        </div>
       </section>
 
-      <!-- DỰ ÁN: chép một khối <article> để thêm dự án mới -->
-      <section id="du-an">
+      <!-- DỰ ÁN: chép một khối <article class="box"> để thêm dự án mới -->
+      <section id="project" class="tinted">
         <h2>Dự án</h2>
 
-        <article class="entry">
-          <p class="when">2026</p>
-          <div>
+        <div class="boxes">
+          <article class="box">
+            <p class="when">2026</p>
             <h3><a href="https://github.com/chovy02/chovy02.github.io">Trang web này</a></h3>
             <p>Trang cá nhân bằng HTML thuần, kèm blog viết bằng Markdown và tự đăng lên GitHub Pages.</p>
             <p class="meta">HTML, CSS, Astro, GitHub Actions</p>
-          </div>
-        </article>
+          </article>
 
-        <article class="entry">
-          <p class="when">Năm</p>
-          <div>
+          <article class="box">
+            <p class="when">Năm</p>
             <h3>Tên dự án</h3>
             <p>Dự án giải quyết vấn đề gì, bạn làm phần nào và kết quả ra sao.</p>
             <p class="meta">Công nghệ đã dùng</p>
-          </div>
-        </article>
+          </article>
+        </div>
       </section>
 
-      <!-- KINH NGHIỆM VÀ HỌC VẤN -->
-      <section id="kinh-nghiem">
+      <!-- KINH NGHIỆM VÀ HỌC VẤN: chép một khối <article class="step"> để thêm mốc mới -->
+      <section id="experience">
         <h2>Kinh nghiệm và học vấn</h2>
 
-        <article class="entry">
-          <p class="when">Từ năm đến năm</p>
-          <div>
+        <div class="timeline">
+          <article class="step">
+            <p class="when">Từ năm đến năm</p>
             <h3>Vai trò, nơi làm việc</h3>
             <p>Việc bạn đã làm và điều bạn học được.</p>
-          </div>
-        </article>
+          </article>
 
-        <article class="entry">
-          <p class="when">Từ năm đến năm</p>
-          <div>
+          <article class="step">
+            <p class="when">Từ năm đến năm</p>
             <h3>Ngành học, tên trường</h3>
             <p>Môn học, đề tài hoặc thành tích đáng chú ý.</p>
-          </div>
-        </article>
+          </article>
+        </div>
       </section>
 
       <!-- BLOG -->
       <section>
-        <h2>Blog</h2>
-        <p>Nơi mình ghi lại những điều đã học. <a href="blog/">Đọc các bài viết</a></p>
+        <div class="panel">
+          <div>
+            <h2>Blog</h2>
+            <p>Nơi mình ghi lại những điều đã học.</p>
+          </div>
+          <a href="blog/">Đọc các bài viết</a>
+        </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <span>Tên của bạn</span>
+      <span>Luong Gia Bao</span>
     </footer>
   </body>
 </html>

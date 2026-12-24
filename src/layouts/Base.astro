@@ -30,19 +30,20 @@ const { title, description = site.description } = Astro.props;
     />
     <link rel="stylesheet" href={url('/style.css')} />
     <script is:inline src={url('/theme.js')}></script>
+    <script is:inline src={url('/motion.js')} defer></script>
   </head>
   <body>
     <a class="skip" href="#content">Tới nội dung</a>
     <header class="site-header">
       <nav aria-label="Chính">
-        <a href={url('/#gioi-thieu')}>Giới thiệu</a>
-        <a href={url('/#du-an')}>Dự án</a>
-        <a href={url('/#kinh-nghiem')}>Kinh nghiệm</a>
+        <a href={url('/#intro')}>Giới thiệu</a>
+        <a href={url('/#project')}>Dự án</a>
+        <a href={url('/#experience')}>Kinh nghiệm</a>
         <a href={url('/blog/')} aria-current="true">Blog</a>
       </nav>
-      <button class="theme" type="button">Đổi sáng tối</button>
+      <button class="theme" type="button" aria-label="Đổi giao diện sáng tối"></button>
     </header>
-    <main id="content"><slot /></main>
+    <main id="content" class="reading"><slot /></main>
     <footer class="site-footer">
       <span>{site.name}</span>
       <a href={url('/rss.xml')}>RSS</a>

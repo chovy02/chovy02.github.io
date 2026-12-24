@@ -8,14 +8,12 @@ interface Props {
 const { notes } = Astro.props;
 ---
 
-<ul class="entries">
+<ul class="boxes">
   {notes.map(({ id, data }) => (
-    <li class="entry">
+    <li class="box">
       <time class="when" datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
-      <div>
-        <h3><a href={url(`/blog/${id}/`)}>{data.title}</a>{data.draft && ' (bản nháp)'}</h3>
-        <p>{data.description}</p>
-      </div>
+      <h3><a href={url(`/blog/${id}/`)}>{data.title}</a>{data.draft && ' (bản nháp)'}</h3>
+      <p>{data.description}</p>
     </li>
   ))}
 </ul>
